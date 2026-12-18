@@ -75,7 +75,7 @@ CE91C1CEB3B78092F875DD4D4E053997DDABEC0A658BF6AD1DDB6D1BB1468E76  Uninstaller.ex
 ## 验证
 
 - 在一台受感染电脑上进行的实机仅检测运行：发现了全部组件，未做任何更改 — [`tests/live-detect-result.txt`](tests/live-detect-result.txt)
-- 移除：已在同一台电脑的模拟副本上验证；尚未实机运行。
+- 在同一台电脑上实机移除，随后以仅检测模式重新扫描：未发现任何残留，退出代码 0 — [`tests/live-remove-result.txt`](tests/live-remove-result.txt)
 - YARA 规则：5 个真实文件全部识别（5/5）；在 517 个干净文件上 0 误报。
 - 端到端测试：48 项全部通过（48/48）。
 
@@ -85,7 +85,7 @@ CE91C1CEB3B78092F875DD4D4E053997DDABEC0A658BF6AD1DDB6D1BB1468E76  Uninstaller.ex
 
 - 程序文件夹中的 `History` 和 `Login Data` 文件属于其内置浏览器（WebView2）。没有证据表明它会读取你的浏览器数据。
 - `AutoUpdater.exe` 导入了下载、写入文件和启动进程的函数。这只是文件具备的能力，并非已观察到的行为。
-- 8 个域名中有 6 个来自公开报告（OSINT），而非这些文件中的字符串。
+- 9 个域名中有 3 个仅来自公开报告（OSINT）：我们在这些文件和受感染电脑上都没有找到它们。
 
 ## 免责声明
 

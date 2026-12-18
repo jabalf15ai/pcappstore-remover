@@ -75,7 +75,7 @@ Buong listahan, kasama ang pinagmulan ng bawat item: [`iocs/iocs.csv`](iocs/iocs
 ## Beripikasyon
 
 - Live na pagpapatakbo sa mode na pagtukoy lang sa computer na may impeksyon: nakita ang lahat ng bahagi, walang binago — [`tests/live-detect-result.txt`](tests/live-detect-result.txt)
-- Pag-aalis: na-verify sa simulated na kopya ng parehong computer; hindi pa napapatakbo nang live.
+- Live na pag-aalis sa parehong computer, saka muling pag-scan sa mode na pagtukoy lang: walang nakitang bakas, exit code 0 — [`tests/live-remove-result.txt`](tests/live-remove-result.txt)
 - YARA rule: natukoy ang 5 sa 5 totoong file; 0 maling alarma sa 517 malinis na file.
 - End-to-end na test: 48 sa 48 ang pumasa.
 
@@ -85,7 +85,7 @@ Buong detalye: [README.md](README.md)
 
 - Ang mga file na `History` at `Login Data` sa loob ng folder ng programa ay pag-aari ng sarili nitong built-in na browser (WebView2). Walang ebidensya na binabasa nito ang data ng iyong browser.
 - Nag-i-import ang `AutoUpdater.exe` ng mga function para mag-download, magsulat ng file at magpatakbo ng process. Kakayahan iyon na nasa file, hindi naobserbahang gawi.
-- 6 sa 8 domain ay galing sa mga pampublikong ulat (OSINT), hindi sa mga string sa loob ng mga file na ito.
+- 3 sa 9 na domain ay galing lang sa mga pampublikong ulat (OSINT): hindi namin sila nakita sa mga file na ito o sa na-infect na computer.
 
 ## Paalala
 

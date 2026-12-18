@@ -28,7 +28,8 @@ domain,pcappstore.com,,PCAppStore.exe strings
 domain,d74queuslupub.cloudfront.net,,Watchdog.exe strings
 domain,www.pcappstore.com,,OSINT
 domain,pc-app.store,,OSINT
-domain,pcapp.store,,OSINT
-domain,ev.pcapp.store,,OSINT
-domain,repcdn.pcapp.store,,OSINT
+domain,pcapp.store,,OSINT; live capture
+domain,ev.pcapp.store,,OSINT; live capture
+domain,repcdn.pcapp.store,,OSINT; live capture
+domain,repository.pcapp.store,,live capture
 domain,pcappstore.s3.amazonaws.com,,OSINT

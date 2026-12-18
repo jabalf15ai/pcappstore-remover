@@ -75,7 +75,7 @@ Lista completa, con la fuente de cada elemento: [`iocs/iocs.csv`](iocs/iocs.csv)
 ## Verificación
 
 - Ejecución en vivo en modo solo detección en un equipo infectado: se encontraron todos los componentes y no se cambió nada — [`tests/live-detect-result.txt`](tests/live-detect-result.txt)
-- Eliminación: verificada en una copia simulada del mismo equipo; aún no se ha ejecutado en vivo.
+- Eliminación en vivo en el mismo equipo y, después, nuevo análisis en modo solo detección: ningún rastro, código de salida 0 — [`tests/live-remove-result.txt`](tests/live-remove-result.txt)
 - Regla YARA: detectó 5 de 5 archivos reales; 0 falsas alarmas en 517 archivos limpios.
 - Pruebas de extremo a extremo: 48 de 48 superadas.
 
@@ -85,7 +85,7 @@ Todos los detalles: [README.md](README.md)
 
 - Los archivos `History` y `Login Data` de la carpeta del programa pertenecen a su navegador integrado (WebView2). No hay pruebas de que lea los datos de tu navegador.
 - `AutoUpdater.exe` importa funciones de descarga, escritura de archivos y ejecución de procesos. Es una capacidad del archivo, no un comportamiento observado.
-- 6 de los 8 dominios proceden de informes públicos (OSINT), no de cadenas de estos archivos.
+- 3 de los 9 dominios proceden solo de informes públicos (OSINT): no los encontramos en estos archivos ni en el equipo infectado.
 
 ## Aviso legal
 

@@ -75,7 +75,7 @@ Full list, with the source of every item: [`iocs/iocs.csv`](iocs/iocs.csv)
 ## Verification
 
 - Live detect-only run on an infected computer: every component found, nothing changed — [`tests/live-detect-result.txt`](tests/live-detect-result.txt)
-- Removal: verified on a simulated copy of the same computer; not run live yet.
+- Live removal on the same computer, then a detect-only re-scan: no trace found, exit code 0 — [`tests/live-remove-result.txt`](tests/live-remove-result.txt)
 - YARA rule: 5 of 5 real files matched; 0 false alarms on 517 clean files.
 - End-to-end tests: 48 of 48 passed.
 
@@ -85,7 +85,7 @@ Full details: [README.md](README.md)
 
 - The `History` and `Login Data` files inside the program's folder belong to its own embedded browser (WebView2). There is no evidence it reads your browser's data.
 - `AutoUpdater.exe` imports download, file-write and process-launch functions. That is a capability in the file, not observed behaviour.
-- 6 of the 8 domains come from public reports (OSINT), not from strings in these files.
+- 3 of the 9 domains come only from public reports (OSINT): we did not find them in these files or on the infected computer.
 
 ## Disclaimer
 

@@ -1,0 +1,51 @@
+PC App Store Remover v1.0.0 - LIVE REMOVAL, CHECKED AFTERWARDS
+Same computer as tests/live-detect-result.txt. Computer and user names masked; nothing else changed.
+
+Removal: the published script v1.0.0 was run with -Remove on that computer on 2026-12-18 (UTC),
+after its five program files had been archived. The console output of that run was not kept,
+so this file does not report its exit code.
+
+Proof of the result is the read-only check below, made afterwards. It runs the same published
+script in detect-only mode (its SHA-256 is printed), then looks up each known location by name,
+then checks the archived program files against their known hashes.
+The firewall rules and hosts lines it counts are the blocks added before removal to contain the
+program; -Remove keeps them unless -AlsoUnblock is given.
+
+SHA-256 of the original report, before masking:
+3C7A7D5AD9229A50BC8F93D8A018920290103DD13021A2D78B3F00E3A5F67CC3
+
+=============================================================================== report
+PC App Store - check after removal (read-only)
+Checked (UTC): 2026-12-18 21:21:19Z | Host: <computer>
+Tool: PCAppStore-Detector-Remover.ps1 v1.0.0, SHA-256 48BEDA9ECE1E91D6A7913E6F2A9EDA72FA5A4BCEC8C224214F80B453400AE514
+
+--- tool output (detect-only) ---
+
+  PC App Store Detector & Remover  v1.0.0
+  --------------------------------------------------------------
+  [OK] No trace of PC App Store on this computer.
+  --------------------------------------------------------------
+EXIT CODE: 0
+
+--- what is left ---
+Service PcAppStoreSRV exists: False
+Folder C:\Program Files (x86)\PCAppStore exists: False
+Registry HKCU:\Software\PCAppStore exists: False
+Registry HKLM:\SOFTWARE\WOW6432Node\PCAppStore exists: False
+Registry HKLM:\SOFTWARE\Classes\PcAppStore exists: False
+Registry HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\PCAppStore exists: False
+Registry HKLM:\SYSTEM\CurrentControlSet\Services\PcAppStoreSRV exists: False
+Shortcut C:\Users\<user>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\PC App Store.lnk exists: False
+Shortcut C:\ProgramData\Microsoft\Windows\Start Menu\Programs\PC App Store.lnk exists: False
+Shortcut C:\Users\<user>\OneDrive\Desktop\PC App Store.lnk exists: False
+Firewall block rules kept (harmless now): 15
+hosts lines for its domains kept: 9
+
+--- evidence archive ---
+PCAppStore-5Exes-Archive-20261219.zip | SHA-256 7958D870E4C2F55F721028F189F7B07874314A6068629AB8966AF0BAC1B26BDE
+  AutoUpdater.exe | 348E7F15864E53642CA464CFC720090C7C9348E3D8A3D7C503E7DC13A054245F | matches the known hash
+  PCAppStore.exe | F4CDB4EF0C27639AC456EB07CD3D13E7CD1BF8EC565AADB2AF38E8F15684E594 | matches the known hash
+  PCAppStoreSRV.exe | B208EB582DD283592E94799251D0A1C502987E1C1E7428B7F7A10B897438C094 | matches the known hash
+  Uninstaller.exe | CE91C1CEB3B78092F875DD4D4E053997DDABEC0A658BF6AD1DDB6D1BB1468E76 | matches the known hash
+  Watchdog.exe | F8F31262C9BD2A88E856583B22216CC6294CF4BB04560C6297EA43CD1962CFF0 | matches the known hash
+Programs in the archive that match their known hash: 5 of 5

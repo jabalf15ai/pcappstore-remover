@@ -75,7 +75,7 @@ Vollständige Liste mit der Quelle jedes Eintrags: [`iocs/iocs.csv`](iocs/iocs.c
 ## Überprüfung
 
 - Live-Lauf im Nur-Erkennen-Modus auf einem infizierten Computer: alle Komponenten gefunden, nichts geändert — [`tests/live-detect-result.txt`](tests/live-detect-result.txt)
-- Entfernung: an einer simulierten Kopie desselben Computers überprüft; noch nicht live ausgeführt.
+- Live-Entfernung auf demselben Computer, danach erneuter Scan im Nur-Erkennen-Modus: keine Spur gefunden, Exit-Code 0 — [`tests/live-remove-result.txt`](tests/live-remove-result.txt)
 - YARA-Regel: 5 von 5 echten Dateien erkannt; 0 Fehlalarme bei 517 sauberen Dateien.
 - End-to-End-Tests: 48 von 48 bestanden.
 
@@ -85,7 +85,7 @@ Alle Details: [README.md](README.md)
 
 - Die Dateien `History` und `Login Data` im Programmordner gehören zu seinem eingebetteten Browser (WebView2). Es gibt keinen Beleg dafür, dass es die Daten Ihres Browsers liest.
 - `AutoUpdater.exe` importiert Funktionen zum Herunterladen, zum Schreiben von Dateien und zum Starten von Prozessen. Das ist eine Fähigkeit der Datei, kein beobachtetes Verhalten.
-- 6 der 8 Domains stammen aus öffentlichen Berichten (OSINT), nicht aus Zeichenketten in diesen Dateien.
+- 3 der 9 Domains stammen nur aus öffentlichen Berichten (OSINT): Wir haben sie weder in diesen Dateien noch auf dem infizierten Computer gefunden.
 
 ## Haftungsausschluss
 

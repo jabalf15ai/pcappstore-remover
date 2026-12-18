@@ -2,8 +2,6 @@
 
 ‎🌐 [العربية](README.md) · [English](README.en.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Français](README.fr.md) · [اردو](README.ur.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md) · [বাংলা](README.bn.md) · [Bahasa Indonesia](README.id.md) · [Filipino](README.fil.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [فارسی](README.fa.md)
 
-
-
 أداة دفاعية تكشف برنامج «PC App Store» (FAST CORPORATION LTD) وتزيله من ويندوز.
 A defensive tool that detects and removes "PC App Store" (FAST CORPORATION LTD) from Windows.
 
@@ -88,14 +86,14 @@ F8F31262C9BD2A88E856583B22216CC6294CF4BB04560C6297EA43CD1962CFF0  Watchdog.exe
 CE91C1CEB3B78092F875DD4D4E053997DDABEC0A658BF6AD1DDB6D1BB1468E76  Uninstaller.exe
 ```
 
-Full list, with the source of every item: [`iocs/iocs.csv`](iocs/iocs.csv). "live test" there means the run in [`tests/live-detect-result.txt`](tests/live-detect-result.txt).
+Full list, with the source of every item: [`iocs/iocs.csv`](iocs/iocs.csv). "live test" there means the run in [`tests/live-detect-result.txt`](tests/live-detect-result.txt); "live capture" means the records of the program's own embedded browser (WebView2) on the same computer, which list the servers it connected to.
 
 ## التحقّق · Verification
 
 | Check | Result |
 |---|---|
 | Live detect-only run on an infected computer (Windows 10.0.26300, Windows PowerShell 5.1, standard user) | Found every component: folder, service, 3 processes, 5 files, 4 registry keys, 3 shortcuts. Exit code 1. Before/after snapshot unchanged. [`tests/live-detect-result.txt`](tests/live-detect-result.txt) (computer and user names masked) |
-| Live `-Remove` run | Not run yet. Verified on a simulated copy of the same computer (below). |
+| Live `-Remove` run on the same computer | Its own output was not kept. A detect-only re-scan afterwards found no trace (exit code 0), and a check by name found none of the 10 known locations: service, install folder, 5 registry keys, 3 shortcuts. The 5 program files, archived before the removal, match their known hashes. [`tests/live-remove-result.txt`](tests/live-remove-result.txt) (computer and user names masked) |
 | YARA rule on the 5 real files | 5/5 matched |
 | YARA rule on 517 clean PE files | 0 false positives |
 | YARA rule with a changed certificate serial (re-signed build) | 5/5 matched |
@@ -113,8 +111,8 @@ File integrity: [`SHA256SUMS`](SHA256SUMS). On Windows: `Get-FileHash .\PCAppSto
   The `History` and `Login Data` files inside the program's folder (`UserData\<user>\EBWebView`) belong to its own embedded browser (WebView2). There is no evidence it reads your browser's data.
 - `AutoUpdater.exe` يحتوي دوال تنزيل وكتابة ملفات وتشغيل برامج — هذه قدرة في الملف، لا سلوك رُصد.
   `AutoUpdater.exe` imports download, file-write and process-launch functions. That is a capability in the file, not observed behaviour.
-- 6 من النطاقات الثمانية مصدرها تقارير عامة (OSINT) لا نصوص داخل هذه الملفات، وهي معلَّمة في `iocs/iocs.csv`.
-  6 of the 8 domains come from public reports (OSINT), not from strings in these files; they are marked in `iocs/iocs.csv`.
+- 3 من النطاقات التسعة مصدرها تقارير عامة (OSINT) فقط، فلم نجدها في هذه الملفات ولا على الجهاز المصاب، وهي معلَّمة في `iocs/iocs.csv`.
+  3 of the 9 domains come only from public reports (OSINT): we did not find them in these files or on the infected computer. They are marked in `iocs/iocs.csv`.
 
 ## المصادر · Sources
 

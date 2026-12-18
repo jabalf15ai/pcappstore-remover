@@ -75,7 +75,7 @@ Daftar lengkap, dengan sumber setiap item: [`iocs/iocs.csv`](iocs/iocs.csv)
 ## Verifikasi
 
 - Uji langsung mode hanya deteksi pada komputer terinfeksi: semua komponen ditemukan, tidak ada yang diubah — [`tests/live-detect-result.txt`](tests/live-detect-result.txt)
-- Penghapusan: diverifikasi pada salinan simulasi komputer yang sama; belum dijalankan langsung.
+- Penghapusan langsung pada komputer yang sama, lalu pemindaian ulang dalam mode hanya deteksi: tidak ada jejak, kode keluar 0 — [`tests/live-remove-result.txt`](tests/live-remove-result.txt)
 - Aturan YARA: 5 dari 5 berkas asli dikenali; 0 alarm palsu pada 517 berkas bersih.
 - Uji menyeluruh: 48 dari 48 lulus.
 
@@ -85,7 +85,7 @@ Detail lengkap: [README.md](README.md)
 
 - Berkas `History` dan `Login Data` di dalam folder program adalah milik peramban bawaannya sendiri (WebView2). Tidak ada bukti bahwa program ini membaca data peramban Anda.
 - `AutoUpdater.exe` mengimpor fungsi untuk mengunduh, menulis berkas, dan menjalankan proses. Itu kemampuan yang ada di berkas, bukan perilaku yang teramati.
-- 6 dari 8 domain berasal dari laporan publik (OSINT), bukan dari teks di dalam berkas-berkas ini.
+- 3 dari 9 domain hanya berasal dari laporan publik (OSINT): kami tidak menemukannya di berkas-berkas ini maupun di komputer yang terinfeksi.
 
 ## Penafian
 

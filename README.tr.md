@@ -75,7 +75,7 @@ Her öğenin kaynağıyla birlikte tam liste: [`iocs/iocs.csv`](iocs/iocs.csv)
 ## Doğrulama
 
 - Enfekte bir bilgisayarda yalnızca tespit modunda canlı çalıştırma: tüm bileşenler bulundu, hiçbir şey değişmedi — [`tests/live-detect-result.txt`](tests/live-detect-result.txt)
-- Kaldırma: aynı bilgisayarın benzetim kopyasında doğrulandı; henüz canlı çalıştırılmadı.
+- Aynı bilgisayarda canlı kaldırma, ardından yalnızca tespit modunda yeniden tarama: hiçbir iz bulunmadı, çıkış kodu 0 — [`tests/live-remove-result.txt`](tests/live-remove-result.txt)
 - YARA kuralı: 5 gerçek dosyanın 5'ini yakaladı; 517 temiz dosyada 0 yanlış alarm.
 - Uçtan uca testler: 48 testin 48'i başarılı.
 
@@ -85,7 +85,7 @@ Tüm ayrıntılar: [README.md](README.md)
 
 - Program klasöründeki `History` ve `Login Data` dosyaları programın kendi gömülü tarayıcısına (WebView2) aittir. Tarayıcınızın verilerini okuduğuna dair hiçbir kanıt yoktur.
 - `AutoUpdater.exe`, indirme, dosya yazma ve işlem başlatma işlevlerini içe aktarır. Bu, dosyadaki bir yetenektir; gözlemlenmiş bir davranış değildir.
-- 8 alan adından 6'sı kamuya açık raporlardan (OSINT) gelir, bu dosyalardaki metinlerden değil.
+- 9 alan adından 3'ü yalnızca kamuya açık raporlardan (OSINT) gelir: bunları ne bu dosyalarda ne de enfekte bilgisayarda bulduk.
 
 ## Sorumluluk reddi
 
