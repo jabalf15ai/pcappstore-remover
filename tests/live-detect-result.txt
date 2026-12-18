@@ -1,0 +1,35 @@
+PC App Store Remover v1.0.0 - LIVE DETECT-ONLY TEST
+Computer: <computer> | Windows 10.0.26300.0 | tool ran on Windows PowerShell 5.1.26100.10248 | Admin: False | 2026-12-18T15:11:14
+Integrity: script SHA-256 verified, 5 package checksums OK
+
+
+  PC App Store Detector & Remover  v1.0.0
+  --------------------------------------------------------------
+  [!] PC App Store found (FAST CORPORATION LTD):
+      + Folder    C:\Program Files (x86)\PCAppStore
+      + Service   PcAppStoreSRV  (Running, Auto)
+      + Process   PCAppStoreSRV.exe  (PID 7388)
+      + Process   PCAppStore.exe  (PID 12052)
+      + Process   Watchdog.exe  (PID 12108)
+      + File      AutoUpdater.exe  (known SHA-256, signed by FAST CORPORATION LTD)
+      + File      PCAppStore.exe  (known SHA-256, signed by FAST CORPORATION LTD)
+      + File      PCAppStoreSRV.exe  (known SHA-256, signed by FAST CORPORATION LTD)
+      + File      Uninstaller.exe  (known SHA-256, signed by FAST CORPORATION LTD)
+      + File      Watchdog.exe  (known SHA-256, signed by FAST CORPORATION LTD)
+      + Registry  HKCU:\Software\PCAppStore
+      + Registry  HKLM:\SOFTWARE\WOW6432Node\PCAppStore
+      + Registry  HKLM:\SOFTWARE\Classes\PcAppStore
+      + Registry  HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\PCAppStore
+      + Shortcut  C:\Users\<user>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\PC App Store.lnk
+      + Shortcut  C:\ProgramData\Microsoft\Windows\Start Menu\Programs\PC App Store.lnk
+      + Shortcut  C:\Users\<user>\OneDrive\Desktop\PC App Store.lnk
+  --------------------------------------------------------------
+  Nothing was changed. To remove it, open PowerShell as Administrator and run:
+  powershell -ExecutionPolicy Bypass -File .\PCAppStore-Detector-Remover.ps1 -Remove
+  --------------------------------------------------------------
+
+EXIT CODE: 1   (expected 1 = found, nothing changed)
+Snapshot: folder=True, exe files=5, service=Running/Auto, firewall rules=5, registry keys=2
+UNCHANGED BY TEST: True
+
+LOG: C:\Users\<user>\PCAppStore-Remover-LiveTest\live-detect.log

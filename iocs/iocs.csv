@@ -1,0 +1,34 @@
+type,value,context,source
+sha256,F4CDB4EF0C27639AC456EB07CD3D13E7CD1BF8EC565AADB2AF38E8F15684E594,PCAppStore.exe (build fa.2050g),sample file
+sha256,B208EB582DD283592E94799251D0A1C502987E1C1E7428B7F7A10B897438C094,PCAppStoreSRV.exe (build fa.2050g),sample file
+sha256,348E7F15864E53642CA464CFC720090C7C9348E3D8A3D7C503E7DC13A054245F,AutoUpdater.exe (build fa.2050g),sample file
+sha256,F8F31262C9BD2A88E856583B22216CC6294CF4BB04560C6297EA43CD1962CFF0,Watchdog.exe (build fa.2050g),sample file
+sha256,CE91C1CEB3B78092F875DD4D4E053997DDABEC0A658BF6AD1DDB6D1BB1468E76,Uninstaller.exe (build fa.2050g),sample file
+cert_serial,0EB3C78F7B29D03CD31F438240EAFF3B,code-signing certificate,signature of all 5 files
+cert_sha1,1FBD587E1B3E810A5452864693271832E7910A8D,same certificate (thumbprint),signature of all 5 files
+cert_subject,"CN=FAST CORPORATION LTD, O=FAST CORPORATION LTD, L=Ra'anana, C=IL",certificate subject,signature of all 5 files
+cert_issuer,"CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1, O=DigiCert Inc., C=US",certificate issuer,signature of all 5 files
+build_path,\fa_rss\,PDB build path marker,all 5 files
+service,PcAppStoreSRV,"Windows service, Auto start",live test; Trend Micro
+folder,C:\Program Files (x86)\PCAppStore,install folder,live test; Trend Micro
+folder,C:\Program Files (x86)\PCAppStore\UserData\<user>\EBWebView,embedded browser (WebView2) profile,evidence capture
+registry,HKCU\Software\PCAppStore,"status, IsRoot",live test; Trend Micro
+registry,HKLM\SOFTWARE\WOW6432Node\PCAppStore,InstallPath (32-bit registry view),live test
+registry,HKLM\SOFTWARE\PCAppStore,InstallPath,Trend Micro
+registry,HKLM\SOFTWARE\Classes\PcAppStore,pcappstore: URL protocol,live test; Trend Micro; PCAppStore.exe strings
+registry,HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\PCAppStore,uninstall entry (32-bit registry view),live test
+registry,HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PCAppStore,uninstall entry,Trend Micro
+registry,HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\<exe>,crash dumps into the program folder,Trend Micro (not present on the live-tested computer)
+shortcut,PC App Store.lnk,"Start Menu (user and all users), Desktop; a startup copy is checked by Watchdog",live test; Trend Micro; Watchdog.exe strings
+named_object,Global\PcAppSharedMemory,shared memory,PCAppStore.exe and PCAppStoreSRV.exe strings
+named_object,Local\PCAppStoreWatchdog,Watchdog single instance,Watchdog.exe strings
+url,https://d74queuslupub.cloudfront.net/p.gif?guid=,telemetry beacon (evt_src=watch_dog),Watchdog.exe strings
+url_path,uploader.php?src=crash_data,crash-data upload,Watchdog.exe strings
+domain,pcappstore.com,,PCAppStore.exe strings
+domain,d74queuslupub.cloudfront.net,,Watchdog.exe strings
+domain,www.pcappstore.com,,OSINT
+domain,pc-app.store,,OSINT
+domain,pcapp.store,,OSINT
+domain,ev.pcapp.store,,OSINT
+domain,repcdn.pcapp.store,,OSINT
+domain,pcappstore.s3.amazonaws.com,,OSINT
